@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Fertility Health Prediction System</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background-image:url("https://images.unsplash.com/photo-1579154204601-01588f351e67");
+background-size:cover;
+background-position:center;
+margin:0;
+padding:0;
+}
+
+.overlay{
+background:rgba(255,255,255,0.85);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:520px;
+background:white;
+padding:35px;
+border-radius:10px;
+box-shadow:0px 0px 15px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+h1{
+color:#2c3e50;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#7f8c8d;
+margin-bottom:25px;
+}
+
+input,select{
+width:90%;
+padding:10px;
+margin:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#27ae60;
+color:white;
+padding:12px;
+width:95%;
+border:none;
+border-radius:5px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e8449;
+}
+
+.result{
+margin-top:20px;
+font-size:22px;
+color:#e74c3c;
+font-weight:bold;
+}
+
+.icon{
+width:70px;
+margin-bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<img class="icon" src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png">
+
+<h1>Fertility Health Predictor</h1>
+
+<p class="subtitle">AI based lifestyle fertility prediction system</p>
+
+<form method="post">
+
+{% csrf_token %}
+
+<input type="number" name="age" placeholder="Age" required>
+
+<select name="smoking">
+<option value="0">Non Smoker</option>
+<option value="1">Smoker</option>
+</select>
+
+<select name="alcohol">
+<option value="0">No Alcohol</option>
+<option value="1">Alcohol</option>
+</select>
+
+<input type="number" step="0.1" name="exercise" placeholder="Exercise Hours per Day">
+
+<input type="number" step="0.1" name="sleep" placeholder="Sleep Hours">
+
+<input type="number" step="0.1" name="bmi" placeholder="Body Mass Index (BMI)">
+
+<input type="number" name="stress" placeholder="Stress Level (1-10)">
+
+<select name="junk">
+<option value="0">Healthy Diet</option>
+<option value="1">Frequent Junk Food</option>
+</select>
+
+<button type="submit">Predict Fertility</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+Prediction Result : {{ result }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</body>
+
+</html>
